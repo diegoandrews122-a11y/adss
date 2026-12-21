@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Nosso livro de lembranças — Diego & Vitória{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">nosso livro</span>
+  <h1>Pequenos momentos,<br><em>grandes lembranças.</em></h1>
+  <p>Um livro feito de momentos que eu gosto de guardar com você.</p>
+</section>
+<section class="album-wrap book-wrap" aria-label="Livro de fotografias">
+  <div class="real-book">
+    <div class="book-cover-top"><span>Diego & Vitória</span><span id="page-count">PÁGINAS 01–02</span></div>
+    <div class="open-book" id="open-book">
+      <article class="book-page left-page">
+        <span class="page-number" id="left-number">01</span>
+        <figure class="book-memory">
+          <img id="left-image" src="{{ url_for('static', filename='images/' + photos[0].file) }}" alt="Lembrança 1">
+          <figcaption id="left-caption">{{ photos[0].caption }}</figcaption>
+        </figure>
+      </article>
+      <div class="book-spine" aria-hidden="true"></div>
+      <article class="book-page right-page" id="right-page">
+        <span class="page-number" id="right-number">02</span>
+        <figure class="book-memory">
+          <img id="right-image" src="{{ url_for('static', filename='images/' + photos[1].file) }}" alt="Lembrança 2">
+          <figcaption id="right-caption">{{ photos[1].caption }}</figcaption>
+        </figure>
+      </article>
+      <div class="page-flip" id="page-flip" aria-hidden="true"></div>
+    </div>
+    <div class="book-controls">
+      <button class="round-button" id="prev-photo" aria-label="Virar para as páginas anteriores">←</button>
+      <span id="spread-count">1 de 5</span>
+      <button class="round-button" id="next-photo" aria-label="Virar para as próximas páginas">→</button>
+    </div>
+  </div>
+  <p class="album-hint">Use as setas ou deslize sobre o livro para virar as páginas.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+window.ALBUM_PHOTOS = {{ photos|tojson }};
+window.STATIC_IMAGE_ROOT = "{{ url_for('static', filename='images/') }}";
+</script>
+<script src="{{ url_for('static', filename='js/album.js') }}"></script>
+{% endblock %}

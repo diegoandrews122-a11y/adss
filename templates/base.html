@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf3fb">
+  <meta name="description" content="Uma lembrança especial de Diego e Vitória.">
+  <title>{% block title %}Eu te amo — Diego & Vitória{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient-heart heart-one">♥</div><div class="ambient-heart heart-two">♥</div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">♡</span> eu te amo</a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="{{ url_for('historia') }}">Nossa história</a>
+      <a href="{{ url_for('album') }}">Nossas fotos</a>
+      <a href="{{ url_for('jogo') }}">Aventura</a>
+      <a href="{{ url_for('final') }}">Uma surpresa</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">feito com carinho para Diego & Vitória <span>♥</span></footer>
+  <audio id="site-audio" preload="none"></audio>
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

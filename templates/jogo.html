@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Nossa aventura — Diego & Vitória{% endblock %}
+{% block content %}
+<section class="page-heading compact-heading">
+  <span class="eyebrow">um jogo feito para nós</span><h1>Nossa <em>aventura.</em></h1>
+  <p>Agora cada lembrança tem um desafio. Use ← → ou A/D para andar e espaço para pular. No celular, use os controles abaixo.</p>
+</section>
+<section class="game-shell">
+  <div class="game-top"><div><span class="section-kicker">fase <b id="level-number">1</b> de 3</span><h2 id="level-title">O começo — no tatame</h2></div><span class="pixel-tag">PIXEL LOVE</span></div>
+  <canvas id="game-canvas" width="900" height="420" aria-label="Jogo de aventura em pixel art"></canvas>
+  <div class="game-status"><span id="objective">Objetivo: encontre os 3 símbolos do tatame.</span><span id="game-score">0 / 3</span></div>
+  <div class="game-bottom"><p id="game-message">Colete os símbolos e desvie dos obstáculos!</p><div class="game-buttons"><button class="button button-soft" id="game-restart">Recomeçar fase</button><button class="button button-primary" id="game-next" hidden>Próxima fase →</button></div></div>
+  <div class="mobile-controls"><button id="left-btn" aria-label="Esquerda">←</button><button id="jump-btn" aria-label="Pular">↑</button><button id="right-btn" aria-label="Direita">→</button></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/game.js') }}"></script>{% endblock %}

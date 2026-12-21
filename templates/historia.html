@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Nossa história — Diego & Vitória{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">capítulo um</span><h1>Como tudo <em>começou.</em></h1>
+  <p>Tem coisas que começam de um jeito simples. A nossa começou no jiu-jitsu.</p>
+</section>
+<section class="story-layout">
+  <div class="story-photo"><img src="{{ url_for('static', filename='images/foto_10.webp') }}" alt="Lembrança de Diego e Vitória"><span class="photo-label">nós dois ♡</span></div>
+  <div class="story-text">
+    <span class="section-kicker">no tatame</span>
+    <h2>Foi lá que eu te conheci.</h2>
+    <p>Entre treinos e dias de academia, nossos caminhos se cruzaram. Na época, nós dois também tivemos a faixa amarela.</p>
+    <p>Com o tempo, cada um seguiu sua evolução: eu cheguei à faixa azul e você à faixa laranja. Mas essa parte da nossa história continua sendo especial.</p>
+    <div class="belts">
+      <div class="belt-item"><span class="belt belt-yellow"></span><b>Faixa amarela</b><small>Uma fase que vivemos juntos</small></div>
+      <div class="belt-item"><span class="belt belt-blue"></span><b>Diego · azul</b><small>Minha graduação</small></div>
+      <div class="belt-item"><span class="belt belt-orange"></span><b>Vitória · laranja</b><small>Sua graduação</small></div>
+    </div>
+  </div>
+</section>
+<section class="fortaleza-panel">
+  <div class="fortaleza-copy"><span class="section-kicker">uma lembrança especial</span><h2>Nossa primeira praia juntos.</h2><p>Fortaleza foi a primeira vez que a gente foi à praia junto. Uma lembrança que merece ter um lugar só dela por aqui.</p><a class="text-link" href="{{ url_for('jogo') }}">Ver essa fase no jogo ↗</a></div>
+  <div class="sea-art"><div class="sun"></div><div class="sea-line line-a"></div><div class="sea-line line-b"></div><div class="sea-heart">♥</div></div>
+</section>
+{% endblock %}

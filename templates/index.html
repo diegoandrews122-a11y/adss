@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="dot"></span> 1 ano de nós</span>
+    <h1>Eu te amo,<br><em>Vitória.</em></h1>
+    <p>Preparei esse cantinho para guardar um pouco da nossa história, das nossas fotos e de tudo que ainda quero viver com você.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('historia') }}">Entrar na nossa história <span>↗</span></a>
+      <button class="button button-soft" id="music-toggle" type="button">♫ Nossa música <span id="music-state">· preparada</span></button>
+    </div>
+    <div class="date-note"><span>22.11.2025</span><i></i><span>Diego + Vitória</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="photo-frame tilt-left"><img src="{{ url_for('static', filename='images/foto_09.jpg') }}" alt="Diego e Vitória juntos"></div>
+    <div class="sticker sticker-blue">♡</div><div class="sticker sticker-pink">13</div>
+    <div class="mini-note">meu bem,<br>esse espaço é nosso.</div>
+  </div>
+</section>
+
+  {% if has_music %}
+  <section class="music-card">
+    <div><span class="eyebrow">trilha sonora</span><h2>Eu, Você, o Mar e Ela</h2><p>Uma música que combina com essa lembrança.</p></div>
+    <audio controls preload="none"><source src="{{ url_for('static', filename='audio/eu-voce-o-mar-e-ela.mp3') }}" type="audio/mpeg">Seu navegador não consegue reproduzir este áudio.</audio>
+  </section>
+  {% else %}
+  <section class="music-card music-placeholder"><div><span class="eyebrow">trilha sonora</span><h2>Eu, Você, o Mar e Ela</h2><p>Adicione o arquivo de áudio autorizado em <code>static/audio/eu-voce-o-mar-e-ela.mp3</code> para exibir o player aqui.</p></div></section>
+  {% endif %}
+<section class="intro-strip">
+  <div><span class="section-kicker">um pouquinho da gente</span><h2>Do tatame às nossas lembranças.</h2></div>
+  <p>Foi no jiu-jitsu que eu conheci você. Depois vieram tantas outras histórias — e essa é uma forma de guardar algumas delas.</p>
+</section>
+<section class="quick-cards">
+  <a class="quick-card" href="{{ url_for('historia') }}"><span class="card-icon">🥋</span><b>Onde tudo começou</b><small>Nosso começo no jiu-jitsu</small><span class="card-arrow">↗</span></a>
+  <a class="quick-card" href="{{ url_for('album') }}"><span class="card-icon">▧</span><b>Nossas lembranças</b><small>Um álbum com nossas fotos</small><span class="card-arrow">↗</span></a>
+  <a class="quick-card" href="{{ url_for('jogo') }}"><span class="card-icon">✦</span><b>Uma aventura</b><small>Vamos jogar juntos?</small><span class="card-arrow">↗</span></a>
+</section>
+{% endblock %}
